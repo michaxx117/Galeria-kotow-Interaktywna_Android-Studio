@@ -1,11 +1,17 @@
 package com.example.myapplication;
 
+import android.graphics.Color;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.Layout;
+import android.text.TextWatcher;
+import android.text.style.BackgroundColorSpan;
 import android.view.View;
 import android.widget.Button;
 import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.SeekBar;
 import android.widget.Switch;
 import android.widget.TextView;
@@ -24,6 +30,7 @@ public class MainActivity extends AppCompatActivity {
     private Button button1, button2;
     private ImageView imageView;
     private int ktoreZdjecie = 0;
+    private Layout layout;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,6 +50,7 @@ public class MainActivity extends AppCompatActivity {
         Switch switch1 = findViewById(R.id.switch1);
         SeekBar seekBar = findViewById(R.id.seekBar);
         TextView textView = findViewById(R.id.textView);
+        LinearLayout layout1 = findViewById(R.id.main);
 
         listakotow();
         pokazZdjecie(ktoreZdjecie);
@@ -51,18 +59,20 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 String numerTekstowo = editText.getText().toString();
-                int numer = Integer.parseInt(numerTekstowo);
+//                int numer = Integer.parseInt(numerTekstowo);
                 String zaznaczenie;
                 if (switch1.isChecked()){
                     zaznaczenie = "Niezaznaczony";
+
                 }
                 else {
                     zaznaczenie = "Niezaznaczony";
+
                 }
                 int pozycje = seekBar.getProgress();
-                textView.setText(
-                        numerTekstowo+" "+zaznaczenie
-                );
+//                textView.setText(
+//                        numerTekstowo+" "+zaznaczenie
+//                );
 
                 ktoreZdjecie++;
                 if (ktoreZdjecie >= imageViewsArray.size()) {
@@ -77,9 +87,11 @@ public class MainActivity extends AppCompatActivity {
             public void onCheckedChanged(@NonNull CompoundButton compoundButton, boolean b) {
                 if (b){
                     textView.setText("Zaznaczony");
+                    layout1.setBackgroundColor(Color.BLUE);
                 }
                 else {
                     textView.setText("Nieznaznaczony");
+                    layout1.setBackgroundColor(Color.GRAY);
                 }
             }
         });
@@ -94,6 +106,44 @@ public class MainActivity extends AppCompatActivity {
                 pokazZdjecie(ktoreZdjecie);
             }
         });
+
+        seekBar.setOnSeekBarChangeListener(
+                new SeekBar.OnSeekBarChangeListener() {
+                    @Override
+                    public void onProgressChanged(SeekBar seekBar, int i, boolean b) {
+                        textView.setText(i+"");
+                    }
+
+                    @Override
+                    public void onStartTrackingTouch(SeekBar seekBar) {
+
+                    }
+
+                    @Override
+                    public void onStopTrackingTouch(SeekBar seekBar) {
+
+                    }
+                }
+        );
+        textView.addTextChangedListener(
+                new TextWatcher() {
+                    @Override
+                    public void afterTextChanged(Editable editable) {
+
+                    }
+
+                    @Override
+                    public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+                    }
+
+                    @Override
+                    public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+//                        textView.setText(charSequence.toString());
+                    }
+                }
+        );
+
     }
 
     private void pokazZdjecie(int ktore) {
